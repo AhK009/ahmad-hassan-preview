@@ -59,3 +59,12 @@ gone, and the hero is compact again (no extra vertical space). Kept from
 v3.2: the circled arrow buttons on the service cards, and the availability
 pill at the top of the hero text (as in v3.1). The v3.2 files are backed
 up at ~/workspace/ahmad-hassan-website-v32-backup/.
+
+## Timeline fill + pill on photo (Dec 2026)
+
+Per Ahmad's screenshots of the timeline bar: the clip timeline now starts
+empty and its clips appear one by one as the gold playhead sweeps past
+them, then everything resets to an empty bar and the loop repeats
+(~8s cycle, JS-driven, pauses off-screen, all clips visible under reduced
+motion or without JS). The "Available for new projects" pill is back on the
+photo, bottom-centre, inside the photo frame.

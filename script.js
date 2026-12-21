@@ -256,3 +256,51 @@ document.addEventListener('keydown', function (e) {
 // Footer year
 var yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// Hero timeline: the bar starts empty and its clips appear as the gold
+// playhead sweeps left to right; at the end everything resets to an empty
+// bar and the loop repeats (~8s per cycle). Pauses when the hero is
+// off-screen; under reduced motion (or without JS) all clips stay visible.
+(function () {
+  var tl = document.querySelector('.edit-timeline');
+  if (!tl) return;
+  var head = tl.querySelector('.tl-playhead');
+  var clips = Array.prototype.slice.call(tl.querySelectorAll('.tl-clip'));
+  var hero = document.querySelector('.hero');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !head || !clips.length) return;
+  tl.classList.add('anim');
+  var CYCLE = 8000, SWEEP_END = 0.88;
+  var start = performance.now(), raf = null;
+  function frame(now) {
+    var t = ((now - start) % CYCLE) / CYCLE; // 0..1 through the cycle
+    if (t < SWEEP_END) {
+      var p = t / SWEEP_END; // 0..1 across the sweep
+      var w = tl.clientWidth;
+      var x = 7 + p * (w - 16); // px position of the playhead
+      head.style.left = x + 'px';
+      head.style.opacity = '1';
+      clips.forEach(function (c) {
+        c.classList.toggle('on', x >= c.offsetLeft + c.offsetWidth * 0.25);
+      });
+    } else {
+      head.style.opacity = '0';
+      clips.forEach(function (c) { c.classList.remove('on'); });
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function startLoop() {
+    if (raf === null) { start = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  function stopLoop() {
+    if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+  }
+  if ('IntersectionObserver' in window && hero) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) startLoop(); else stopLoop(); });
+    }, { threshold: 0 });
+    io.observe(hero);
+  } else {
+    startLoop();
+  }
+})();
