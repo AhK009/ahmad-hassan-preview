@@ -38,30 +38,6 @@ Per Ahmad's review of the v3 preview:
   dots + arrows, pauses on hover).
 - Contact form gained an optional "WhatsApp Business Number" field.
 
-## Refinements (v3.2, Dec 2026)
-
-Per Ahmad's review of the v3.1 preview:
-
-- Moving-text marquee removed entirely. The hero background is now settled
-  and cinematic: the soft radial glow behind the photo, a very subtle
-  film-grain texture overlay, and faint vertical hairlines framing the
-  content. No scrolling text anywhere on the page.
-- The "Available for new projects" pill moved off the hero text and onto the
-  photo itself — bottom-center of the photo frame, with padding. It travels
-  with the photo.
-- Hero timeline redesigned: a single thin line. A gold playhead sweeps left
-  to right over ~7s; cut ticks appear behind it as it passes; at the end
-  everything resets to one clean line and the loop repeats (~8s cycle,
-  JS-driven, pauses off-screen, disabled under reduced motion).
-- Hero photo is now sticky on desktop ("window" effect): the hero is 135vh
-  tall, the photo column pins just below the nav while the text and later
-  sections scroll up past it. Sticky is disabled on mobile (image scrolls
-  normally). Note: `.hero` no longer uses `overflow: hidden`, which would
-  have broken the sticky positioning.
-- Service-card arrows are now 40px circle outline buttons (arrow centred
-  inside), so they clearly read as buttons; hover shifts the border/fill
-  to gold.
-
 ## Files
 
 - `index.html` — the whole single-page site
@@ -72,3 +48,14 @@ Per Ahmad's review of the v3.1 preview:
 - `assets/intro-poster.jpg` — poster frame for the About video
 - `assets/thumbs/` — thumbnails extracted from the actual portfolio videos
 - `assets/premiere.svg`, `assets/aftereffects.svg`, `assets/davinci.svg` — tool logos (shown monochrome via CSS)
+
+## Change back to v3.1 hero (Dec 2026)
+
+Per Ahmad's review: the v3.1 hero was the best version, so the site was
+changed back to it — moving-text marquee and the clip-style editing
+timeline with the sweeping playhead are back in the hero background, the
+sticky "window" photo effect and the single-line timeline from v3.2 are
+gone, and the hero is compact again (no extra vertical space). Kept from
+v3.2: the circled arrow buttons on the service cards, and the availability
+pill at the top of the hero text (as in v3.1). The v3.2 files are backed
+up at ~/workspace/ahmad-hassan-website-v32-backup/.

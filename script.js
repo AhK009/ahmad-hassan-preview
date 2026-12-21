@@ -1,4 +1,4 @@
-// Ahmad Hassan — portfolio site interactions (v3.2)
+// Ahmad Hassan — portfolio site interactions (v3)
 // Plain vanilla JS, no libraries. Subtle reveals only.
 
 'use strict';
@@ -34,52 +34,6 @@ function setActiveNav() {
 }
 window.addEventListener('scroll', setActiveNav, { passive: true });
 setActiveNav();
-
-// Hero timeline: one single line. A gold playhead sweeps left to right;
-// cut ticks appear in its wake (synced to the sweep); at the end of the
-// sweep everything resets to a single clean line and the loop repeats.
-// ~8s per cycle (7.04s sweep + ~1s clean-line pause). Pauses when the hero
-// is off-screen; skipped entirely under reduced motion (static line).
-(function () {
-  var tl = document.querySelector('.edit-timeline');
-  if (!tl) return;
-  var head = tl.querySelector('.tl-playhead');
-  var cuts = Array.prototype.slice.call(tl.querySelectorAll('.tl-cut'));
-  var hero = document.querySelector('.hero');
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !head || !cuts.length) return;
-  var CYCLE = 8000, SWEEP_END = 0.88;
-  var start = performance.now(), raf = null;
-  function frame(now) {
-    var t = ((now - start) % CYCLE) / CYCLE; // 0..1 through the cycle
-    if (t < SWEEP_END) {
-      var p = t / SWEEP_END; // 0..1 across the sweep
-      head.style.left = (p * 100) + '%';
-      head.style.opacity = '1';
-      cuts.forEach(function (c) {
-        c.classList.toggle('on', p >= parseFloat(c.style.left) / 100);
-      });
-    } else {
-      head.style.opacity = '0';
-      cuts.forEach(function (c) { c.classList.remove('on'); });
-    }
-    raf = requestAnimationFrame(frame);
-  }
-  function startLoop() {
-    if (raf === null) { start = performance.now(); raf = requestAnimationFrame(frame); }
-  }
-  function stopLoop() {
-    if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
-  }
-  if ('IntersectionObserver' in window && hero) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) startLoop(); else stopLoop(); });
-    }, { threshold: 0 });
-    io.observe(hero);
-  } else {
-    startLoop();
-  }
-})();
 
 // Reveal on scroll (fades in once; disabled under reduced motion via CSS)
 var revealEls = document.querySelectorAll('.reveal');
