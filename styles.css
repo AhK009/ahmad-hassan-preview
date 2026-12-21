@@ -136,6 +136,10 @@ hr.divider { border: 0; border-top: 1px solid var(--border); }
   animation: marqueeMove 36s linear infinite;
 }
 @keyframes marqueeMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes marqueeMoveRev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+/* Second marquee: the tools, scrolling the opposite way, a little gap below the first. */
+.hero-marquee.tools { top: 278px; }
+.hero-marquee.tools span { animation: marqueeMoveRev 36s linear infinite; }
 .edit-timeline {
   position: absolute; left: 50%; transform: translateX(-50%); bottom: 26px;
   width: min(680px, 86%); height: 40px; border-radius: 8px;
@@ -514,6 +518,7 @@ footer p { color: var(--muted); font-size: 0.88rem; }
   .btn-nav { display: none; }
   .hero-photo img { width: 100%; max-width: 340px; height: auto; aspect-ratio: 4 / 3; max-height: 300px; }
   .hero-marquee { top: 104px; }
+  .hero-marquee.tools { top: 168px; }
   .edit-timeline { bottom: 18px; height: 34px; }
   .about-video { max-width: 240px; }
   #portfolio .container { width: min(var(--max), 94%); }

@@ -68,3 +68,11 @@ them, then everything resets to an empty bar and the loop repeats
 (~8s cycle, JS-driven, pauses off-screen, all clips visible under reduced
 motion or without JS). The "Available for new projects" pill is back on the
 photo, bottom-centre, inside the photo frame.
+
+## Second marquee (Dec 2026)
+
+Per Ahmad: a second moving-text line below the first, with different text
+(the tools: Premiere Pro / After Effects / DaVinci Resolve), scrolling in
+the opposite direction, with a small gap between the two lines. Same giant
+outlined style as the first marquee; mobile position adjusted to match the
+smaller font.
