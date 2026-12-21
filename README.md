@@ -76,3 +76,16 @@ Per Ahmad: a second moving-text line below the first, with different text
 the opposite direction, with a small gap between the two lines. Same giant
 outlined style as the first marquee; mobile position adjusted to match the
 smaller font.
+
+## Video player fix + more tools (Dec 2026)
+
+Per Ahmad's mobile screenshot of the video modal: the player was broken
+for vertical videos — the iframe was sized directly, and on mobile the
+browser resolved its width to the full modal width while capping the
+height, leaving a wide short black box with the video squeezed into it.
+Fixed by wrapping the iframe in a `.modal-video` container that carries
+the sizing (16:9 for landscape, 9:16 at up to 72vh for vertical, centred)
+while the iframe fills it exactly; the overlay can also scroll on short
+screens. Also added six more tools alongside Premiere Pro, After Effects
+and DaVinci Resolve: Photoshop, Blender, Framer, Midjourney, ChatGPT and
+Kick AI — in the tools marquee and in the About tools list.
