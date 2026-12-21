@@ -89,3 +89,15 @@ while the iframe fills it exactly; the overlay can also scroll on short
 screens. Also added six more tools alongside Premiere Pro, After Effects
 and DaVinci Resolve: Photoshop, Blender, Framer, Midjourney, ChatGPT and
 Kick AI — in the tools marquee and in the About tools list.
+
+## Tool logos for all nine tools (Dec 2026)
+
+Per Ahmad: the six tools added without logos (Photoshop, Blender, Framer,
+Midjourney, ChatGPT, Kick AI) now have logos in the About "Tools I edit
+with" list, alongside Premiere Pro, After Effects and DaVinci Resolve.
+Logos are local files in assets/ (photoshop.svg, blender.svg, framer.svg,
+midjourney.svg, chatgpt.svg, kickai.svg), sourced from Simple Icons
+(Photoshop, Blender, Framer, OpenAI/ChatGPT, Kick) and Wikimedia Commons
+(Midjourney Emblem); like the other three they render grayscale via the
+site's CSS. Note: the Kick AI logo is Kick's brand mark — if Kick AI is a
+different product, it should be swapped.
