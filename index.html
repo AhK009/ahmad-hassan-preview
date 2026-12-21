@@ -43,6 +43,11 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-glow"></div>
+    <div class="hero-marquee"><span>VIDEO EDITOR &mdash; COLOR GRADING &mdash; SOUND DESIGN &mdash; MOTION GRAPHICS &mdash; DOCUMENTARIES &mdash; COMMERCIALS &mdash;&nbsp;</span><span>VIDEO EDITOR &mdash; COLOR GRADING &mdash; SOUND DESIGN &mdash; MOTION GRAPHICS &mdash; DOCUMENTARIES &mdash; COMMERCIALS &mdash;&nbsp;</span></div>
+    <div class="edit-timeline"><span class="tl-clip c1"></span><span class="tl-clip c2"></span><span class="tl-clip c3"></span><span class="tl-clip c4"></span><span class="tl-playhead"></span></div>
+  </div>
   <div class="container hero-grid">
     <div>
       <span class="availability"><span class="dot"></span>Available for new projects</span>
@@ -70,6 +75,10 @@
 <!-- ============ ABOUT ============ -->
 <section id="about">
   <div class="container about-grid">
+    <figure class="about-video reveal">
+      <video id="about-video" src="assets/intro.mp4" poster="assets/intro-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Turn sound on" aria-pressed="false"><svg class="st-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><svg class="st-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="st-label">Sound off</span></button>
+    </figure>
     <div class="reveal">
       <span class="kicker">About</span>
       <h2 class="section-title">The cut is where the story happens.</h2>
@@ -94,28 +103,38 @@
     <div class="section-head reveal">
       <span class="kicker">What I Do</span>
       <h2>Services</h2>
-      <p>Four services, one standard: structure, pacing and a finish that feels considered.</p>
+      <p>Five services, one standard: structure, pacing and a finish that feels considered.</p>
     </div>
     <div class="services-grid">
       <article class="service-card reveal">
         <span class="service-num">01</span>
         <h3>Documentary Editing</h3>
         <p>Long-form stories cut with patience and structure &mdash; interviews, archive and B-roll shaped into a narrative that holds attention to the end.</p>
+        <a class="service-arrow" href="#contact" aria-label="Enquire about Documentary Editing">&rarr;</a>
       </article>
       <article class="service-card reveal">
         <span class="service-num">02</span>
         <h3>Long &amp; Short-Form Content</h3>
         <p>YouTube videos, talking-head content, Reels and Shorts &mdash; edited for retention, with captions and motion graphics where they earn their place.</p>
+        <a class="service-arrow" href="#contact" aria-label="Enquire about Long and Short-Form Content">&rarr;</a>
       </article>
       <article class="service-card reveal">
         <span class="service-num">03</span>
         <h3>Commercial Ads</h3>
         <p>Sharp, brand-ready ads with a clear message and a strong hook in the first seconds &mdash; built to sell, finished to a premium standard.</p>
+        <a class="service-arrow" href="#contact" aria-label="Enquire about Commercial Ads">&rarr;</a>
       </article>
       <article class="service-card reveal">
         <span class="service-num">04</span>
         <h3>Short Film Editing</h3>
         <p>Narrative editing for short films &mdash; rhythm, emotion and timing, with a colour and sound finish that serves the story.</p>
+        <a class="service-arrow" href="#contact" aria-label="Enquire about Short Film Editing">&rarr;</a>
+      </article>
+      <article class="service-card reveal">
+        <span class="service-num">05</span>
+        <h3>AI Editing / Automation</h3>
+        <p>AI-assisted editing and smart workflow automation &mdash; faster rough cuts, captions and repurposing, finished by hand to a premium standard.</p>
+        <a class="service-arrow" href="#contact" aria-label="Enquire about AI Editing and Automation">&rarr;</a>
       </article>
     </div>
     <p class="shared-note reveal"><b>Every project includes colour grading and advanced sound design.</b></p>
@@ -132,6 +151,11 @@
       <p>A selection of recent edits. Click any project to watch it.</p>
     </div>
 
+    <div class="portfolio-toggle-wrap">
+      <button class="btn btn-ghost" id="portfolio-toggle" type="button" aria-expanded="false">Show Portfolio</button>
+    </div>
+
+    <div id="portfolio-body">
     <div class="filters center reveal" role="group" aria-label="Filter portfolio">
       <button class="filter-btn active" type="button" data-filter="all">All</button>
       <button class="filter-btn" type="button" data-filter="documentary">Documentary</button>
@@ -202,6 +226,7 @@
       <button class="btn btn-ghost" id="show-all-btn" type="button" aria-expanded="false">Show all 13 projects</button>
     </div>
     <p class="portfolio-note reveal">Videos play here on the site &mdash; click any project to watch it. Want your project here next? <a href="#contact">Get in touch &rarr;</a></p>
+    </div><!-- /#portfolio-body -->
   </div>
 </section>
 
@@ -213,22 +238,27 @@
       <h2>Testimonials</h2>
       <p>What clients and collaborators say about working with me.</p>
     </div>
-    <div class="testi-grid">
-      <article class="testi-card reveal">
+    <div class="testi-stage reveal" id="testi-stage">
+      <article class="testi-card active">
         <div class="mark">&ldquo;</div>
         <blockquote>He worked with our agency and quickly became someone we could rely on. He understands creative direction and consistently delivers quality work without needing much guidance.</blockquote>
         <div class="testi-who"><b>Talal Qureshi</b><span>Agency Owner</span></div>
       </article>
-      <article class="testi-card reveal">
+      <article class="testi-card">
         <div class="mark">&ldquo;</div>
         <blockquote>What I really like about his editing is the attention to detail. He knows how to make a simple talking-head video engaging without overdoing the effects.</blockquote>
         <div class="testi-who"><b>Nishant Patel</b><span>Content Creator</span></div>
       </article>
-      <article class="testi-card reveal">
+      <article class="testi-card">
         <div class="mark">&ldquo;</div>
         <blockquote>Great experience overall. Quick turnaround, smooth communication, and the edits always match the style I&rsquo;m looking for.</blockquote>
         <div class="testi-who"><b>James Mitchell</b><span>Content Creator</span></div>
       </article>
+    </div>
+    <div class="testi-nav reveal">
+      <button class="testi-arrow" id="testi-prev" type="button" aria-label="Previous testimonial">&#8249;</button>
+      <div class="testi-dots" id="testi-dots"></div>
+      <button class="testi-arrow" id="testi-next" type="button" aria-label="Next testimonial">&#8250;</button>
     </div>
   </div>
 </section>
@@ -268,6 +298,10 @@
         </div>
       </div>
       <div class="field">
+        <label for="f-whatsapp">WhatsApp Business Number <span class="optional">(optional)</span></label>
+        <input id="f-whatsapp" type="tel" name="whatsapp" placeholder="+92 3XX XXXXXXX" autocomplete="tel">
+      </div>
+      <div class="field">
         <label for="f-type">Project type</label>
         <select id="f-type" name="project_type" required>
           <option value="" disabled selected>Choose a project type</option>
@@ -276,6 +310,7 @@
           <option>Short-Form Content / Reels</option>
           <option>Commercial Ad</option>
           <option>Short Film</option>
+          <option>AI Editing / Automation</option>
           <option>Other</option>
         </select>
       </div>
