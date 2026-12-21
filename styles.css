@@ -218,13 +218,10 @@ hr.divider { border: 0; border-top: 1px solid var(--border); }
 .hero-photo figcaption {
   color: var(--muted); font-size: 0.85rem; margin-top: 12px; text-align: center;
 }
-/* Sticky "window" effect (desktop only): the hero is taller than the
-   viewport, the grid stretches to fill it, and the photo column pins
-   just below the fixed nav while the text and sections scroll up past
-   it — the portrait stands in its window frame as the page moves. */
+/* Sticky photo (desktop only): the photo column pins just below the fixed
+   nav while the hero scrolls, so the portrait stays in its window frame.
+   The hero keeps its natural compact height — no extra vertical space. */
 @media (min-width: 961px) {
-  .hero { min-height: 135vh; display: flex; flex-direction: column; }
-  .hero-grid { flex: 1; }
   .hero-photo { position: sticky; top: 96px; align-self: center; }
 }
 
