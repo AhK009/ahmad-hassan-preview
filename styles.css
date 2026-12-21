@@ -115,7 +115,7 @@ h2, .section-title {
 hr.divider { border: 0; border-top: 1px solid var(--border); }
 
 /* ---------- Hero ---------- */
-.hero { padding: 148px 0 88px; position: relative; overflow: hidden; }
+.hero { padding: 148px 0 88px; position: relative; }
 .hero-bg { position: absolute; inset: 0; pointer-events: none; }
 .hero-glow {
   position: absolute; top: 4%; right: 2%; width: 560px; height: 560px;
@@ -123,43 +123,45 @@ hr.divider { border: 0; border-top: 1px solid var(--border); }
   opacity: 0.5; animation: glowFade 8s ease-in-out infinite;
 }
 @keyframes glowFade { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.65; } }
-.hero-marquee {
-  position: absolute; top: 118px; left: 0; right: 0; overflow: hidden;
-  white-space: nowrap; opacity: 0.5;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+/* Subtle film grain over the hero — barely-there cinematic texture. */
+.hero-grain {
+  position: absolute; inset: 0; opacity: 0.05; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.hero-marquee span {
-  display: inline-block; font-family: var(--font-head); font-weight: 800;
-  font-size: clamp(2.6rem, 6vw, 4.6rem); letter-spacing: 0.04em; line-height: 1;
-  color: transparent; -webkit-text-stroke: 1px rgba(197, 160, 89, 0.30);
-  animation: marqueeMove 36s linear infinite;
+/* Faint vertical hairlines framing the hero content, like film frame guides. */
+.hero-lines { position: absolute; inset: 0; pointer-events: none; }
+.hero-lines::before, .hero-lines::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 1px;
+  background: rgba(242, 242, 242, 0.06);
 }
-@keyframes marqueeMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hero-lines::before { left: 4%; }
+.hero-lines::after { right: 4%; }
+/* Editing timeline: one single thin line. A gold playhead sweeps left to
+   right; cut ticks appear in its wake (driven by JS, synced to the sweep);
+   at the end everything resets to a single clean line and the loop repeats. */
 .edit-timeline {
   position: absolute; left: 50%; transform: translateX(-50%); bottom: 26px;
-  width: min(680px, 86%); height: 40px; border-radius: 8px;
-  background: rgba(23, 23, 23, 0.75); border: 1px solid var(--border);
-  display: flex; gap: 6px; padding: 7px; overflow: hidden; opacity: 0.55;
+  width: min(680px, 86%); height: 22px; opacity: 0.6;
 }
-.tl-clip { border-radius: 5px; height: 100%; }
-.tl-clip.c1 { flex: 1.4; background: #3a3a41; }
-.tl-clip.c2 { flex: 1; background: rgba(197, 160, 89, 0.45); }
-.tl-clip.c3 { flex: 1.8; background: #3a3a41; }
-.tl-clip.c4 { flex: 0.8; background: rgba(197, 160, 89, 0.32); }
+.tl-track {
+  position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+  background: rgba(242, 242, 242, 0.22); transform: translateY(-50%);
+}
+.tl-cuts { position: absolute; inset: 0; }
+.tl-cut {
+  position: absolute; top: 50%; width: 2px; height: 14px;
+  background: var(--gold); opacity: 0; transform: translate(-50%, -50%);
+  transition: opacity 0.15s ease;
+}
+.tl-cut.on { opacity: 0.85; }
 .tl-playhead {
-  position: absolute; top: 0; bottom: 0; left: 7px; width: 2px;
-  background: var(--gold); animation: playheadMove 8s linear infinite;
+  position: absolute; top: 50%; left: 0; width: 2px; height: 20px;
+  background: var(--gold); transform: translate(-50%, -50%); opacity: 0;
+  transition: opacity 0.3s ease;
 }
 .tl-playhead::before {
-  content: ""; position: absolute; top: -1px; left: -5px;
-  border: 6px solid transparent; border-top: 8px solid var(--gold);
-}
-@keyframes playheadMove {
-  0% { left: 7px; opacity: 0; }
-  4% { opacity: 1; }
-  92% { opacity: 1; }
-  100% { left: calc(100% - 9px); opacity: 0; }
+  content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
+  border: 5px solid transparent; border-top: 7px solid var(--gold);
 }
 .hero-grid {
   display: grid; grid-template-columns: 1.12fr 0.88fr;
@@ -169,7 +171,6 @@ hr.divider { border: 0; border-top: 1px solid var(--border); }
   display: inline-flex; align-items: center; gap: 9px;
   font-size: 0.86rem; font-weight: 600; color: var(--muted);
   border: 1px solid var(--border); border-radius: 999px; padding: 7px 15px;
-  margin-bottom: 22px;
 }
 .availability .dot {
   width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0;
@@ -207,6 +208,14 @@ hr.divider { border: 0; border-top: 1px solid var(--border); }
 .stat b span { color: var(--gold); }
 .stat span { color: var(--muted); font-size: 0.86rem; }
 .hero-photo { display: flex; flex-direction: column; align-items: center; }
+.hero-photo-frame { position: relative; line-height: 0; }
+/* Availability plate pinned to the bottom-center of the photo frame,
+   so it travels with the photo (including while it is sticky). */
+.hero-photo-frame .availability {
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+  margin: 0; background: rgba(10, 10, 10, 0.78); white-space: nowrap; z-index: 2;
+  line-height: 1.65;
+}
 .hero-photo img {
   width: auto; max-width: 100%; height: 520px; aspect-ratio: 4 / 5;
   object-fit: cover; object-position: top;
@@ -214,6 +223,15 @@ hr.divider { border: 0; border-top: 1px solid var(--border); }
 }
 .hero-photo figcaption {
   color: var(--muted); font-size: 0.85rem; margin-top: 12px; text-align: center;
+}
+/* Sticky "window" effect (desktop only): the hero is taller than the
+   viewport, the grid stretches to fill it, and the photo column pins
+   just below the fixed nav while the text and sections scroll up past
+   it — the portrait stands in its window frame as the page moves. */
+@media (min-width: 961px) {
+  .hero { min-height: 135vh; display: flex; flex-direction: column; }
+  .hero-grid { flex: 1; }
+  .hero-photo { position: sticky; top: 96px; align-self: center; }
 }
 
 /* ---------- About ---------- */
@@ -265,10 +283,16 @@ hr.divider { border: 0; border-top: 1px solid var(--border); }
 .service-card:hover { border-color: rgba(197, 160, 89, 0.55); transform: translateY(-4px); }
 .service-arrow {
   position: absolute; right: 22px; bottom: 18px;
-  font-size: 1.25rem; line-height: 1; color: var(--muted);
-  transition: color 0.2s, transform 0.2s;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid #3d3d3d; color: var(--muted);
+  display: grid; place-items: center;
+  font-size: 1.05rem; line-height: 1;
+  transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
 }
-.service-card:hover .service-arrow { color: var(--gold); transform: translateX(4px); }
+.service-card:hover .service-arrow {
+  border-color: var(--gold); color: var(--gold); background: var(--gold-dim);
+  transform: translateX(4px);
+}
 .service-num {
   font-family: var(--font-head); font-size: 0.85rem; font-weight: 800;
   color: var(--gold); letter-spacing: 0.06em;
@@ -501,8 +525,8 @@ footer p { color: var(--muted); font-size: 0.88rem; }
   .nav-toggle { display: block; }
   .btn-nav { display: none; }
   .hero-photo img { width: 100%; max-width: 340px; height: auto; aspect-ratio: 4 / 3; max-height: 300px; }
-  .hero-marquee { top: 104px; }
-  .edit-timeline { bottom: 18px; height: 34px; }
+  .edit-timeline { bottom: 18px; height: 22px; }
+  .hero-lines { display: none; }
   .about-video { max-width: 240px; }
   #portfolio .container { width: min(var(--max), 94%); }
   .portfolio-toggle-wrap { display: block; }
@@ -522,7 +546,7 @@ footer p { color: var(--muted); font-size: 0.88rem; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .work-thumb img { transition: none; }
-  .hero-marquee span, .tl-playhead, .hero-glow, .availability .dot { animation: none; }
+  .hero-glow, .availability .dot { animation: none; }
   .testi-card.active { animation: none; }
   .service-card:hover { transform: none; }
 }

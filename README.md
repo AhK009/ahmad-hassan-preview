@@ -38,6 +38,30 @@ Per Ahmad's review of the v3 preview:
   dots + arrows, pauses on hover).
 - Contact form gained an optional "WhatsApp Business Number" field.
 
+## Refinements (v3.2, Dec 2026)
+
+Per Ahmad's review of the v3.1 preview:
+
+- Moving-text marquee removed entirely. The hero background is now settled
+  and cinematic: the soft radial glow behind the photo, a very subtle
+  film-grain texture overlay, and faint vertical hairlines framing the
+  content. No scrolling text anywhere on the page.
+- The "Available for new projects" pill moved off the hero text and onto the
+  photo itself — bottom-center of the photo frame, with padding. It travels
+  with the photo.
+- Hero timeline redesigned: a single thin line. A gold playhead sweeps left
+  to right over ~7s; cut ticks appear behind it as it passes; at the end
+  everything resets to one clean line and the loop repeats (~8s cycle,
+  JS-driven, pauses off-screen, disabled under reduced motion).
+- Hero photo is now sticky on desktop ("window" effect): the hero is 135vh
+  tall, the photo column pins just below the nav while the text and later
+  sections scroll up past it. Sticky is disabled on mobile (image scrolls
+  normally). Note: `.hero` no longer uses `overflow: hidden`, which would
+  have broken the sticky positioning.
+- Service-card arrows are now 40px circle outline buttons (arrow centred
+  inside), so they clearly read as buttons; hover shifts the border/fill
+  to gold.
+
 ## Files
 
 - `index.html` — the whole single-page site
